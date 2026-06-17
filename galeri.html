@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri - PT Pupuk Indonesia (Persero)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="anim-global.css">
+  <style>
+    body.dark-mode .galeri-item { box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important; }
+    body.dark-mode #csr { background: #161b22 !important; }
+    body.dark-mode .csr-card { background: #1a1a2a !important; }
+    body.dark-mode .csr-card h5 { color: #81c784 !important; }
+    body.dark-mode .csr-card p { color: #8b949e !important; }
+    body.dark-mode #video { background: #0d1117 !important; }
+    body.dark-mode .stat-galeri { background: linear-gradient(135deg,#0d1a0d,#1b3a1e) !important; }
+    body.dark-mode #galeri { background: #0d1117 !important; }
+
+    /* STATS */
+    #stat-wrap { background: var(--abu-muda); padding: 40px 0; }
+    .stat-galeri { background: linear-gradient(135deg, var(--hijau-tua), var(--hijau-utama)); border-radius: 16px; padding: 28px; text-align: center; color: #fff; transition: transform 0.3s; }
+    .stat-galeri:hover { transform: translateY(-6px); }
+    .stat-galeri .angka { font-family: 'Poppins',sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--kuning); display: block; line-height: 1; }
+    .stat-galeri .label { font-size: 0.88rem; opacity: 0.9; margin-top: 6px; display: block; }
+
+    /* FILTER */
+    .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .filter-btn { border: 2px solid #c8e6c9; border-radius: 25px; color: var(--hijau-utama); font-weight: 700; padding: 9px 22px; font-size: 0.88rem; background: transparent; cursor: pointer; transition: all 0.3s; }
+    .filter-btn:hover, .filter-btn.active { background: linear-gradient(135deg, var(--hijau-utama), var(--hijau-muda)); color: #fff; border-color: transparent; box-shadow: 0 4px 15px rgba(46,125,50,0.3); transform: translateY(-2px); }
+
+    /* GALERI GRID */
+    #galeri { background: #fff; }
+    .galeri-item { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .galeri-item:hover { transform: translateY(-8px); box-shadow: 0 24px 55px rgba(46,125,50,0.22); }
+    .galeri-item img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .galeri-item:hover img { transform: scale(1.1); }
+    .galeri-item.tall img { height: 350px; }
+    .galeri-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,94,32,0.92) 0%, rgba(27,94,32,0.3) 50%, transparent 100%); opacity: 0; transition: opacity 0.35s; display: flex; align-items: flex-end; padding: 20px; }
+    .galeri-item:hover .galeri-overlay { opacity: 1; }
+    .galeri-overlay-content h6 { color: #fff; font-family: 'Poppins',sans-serif; margin-bottom: 4px; font-size: 0.95rem; }
+    .galeri-overlay-content p { color: rgba(255,255,255,0.8); font-size: 0.8rem; margin: 0; }
+    .galeri-overlay-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 50px; height: 50px; background: rgba(255,255,255,0.22); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; opacity: 0; transition: opacity 0.35s; backdrop-filter: blur(4px); }
+    .galeri-item:hover .galeri-overlay-icon { opacity: 1; }
+    .galeri-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); color: var(--hijau-tua); font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+
+    /* LIGHTBOX */
+    #lightboxModal .modal-dialog { max-width: 950px; }
+    #lightboxModal .modal-content { background: rgba(0,0,0,0.92); border: none; border-radius: 16px; }
+    #lightboxModal .modal-body { padding: 12px; position: relative; }
+    #lightboxModal img { width: 100%; border-radius: 12px; max-height: 78vh; object-fit: contain; }
+    #lightboxModal .lb-caption { text-align: center; margin-top: 12px; color: rgba(255,255,255,0.9); font-family: 'Poppins',sans-serif; font-size: 1rem; font-weight: 600; }
+    #lightboxModal .btn-close-lb { position: absolute; top: -16px; right: -16px; width: 36px; height: 36px; background: #fff; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+    /* VIDEO */
+    #video { background: var(--hijau-pastel); }
+    .video-wrap { border-radius: 20px; overflow: hidden; box-shadow: 0 12px 45px rgba(46,125,50,0.22); }
+    .video-wrap iframe { width: 100%; height: 420px; border: none; display: block; }
+
+    /* CSR */
+    #csr { background: #fff; }
+    .csr-card { background: var(--abu-muda); border-radius: 16px; padding: 28px; border-left: 4px solid var(--hijau-utama); height: 100%; }
+    .csr-card:hover { background: var(--hijau-pastel); transform: translateX(6px); box-shadow: 0 8px 28px rgba(46,125,50,0.14); }
+    .csr-card .csr-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; transition: transform 0.3s; }
+    .csr-card:hover .csr-icon { transform: scale(1.2) rotate(8deg); }
+    .csr-card h5 { color: var(--hijau-tua); margin-bottom: 8px; font-size: 1rem; }
+    .csr-card p { color: var(--teks-abu); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+    /* ===== SEARCH BAR ===== */
+    .navbar-search { position: relative; }
+    .search-toggle { background: none; border: none; color: var(--hijau-utama); font-size: 1.2rem; cursor: pointer; padding: 8px; border-radius: 50%; transition: all 0.3s; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+    .search-toggle:hover { background: var(--hijau-pastel); }
+    .search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9998; display: none; opacity: 0; transition: opacity 0.3s; backdrop-filter: blur(4px); }
+    .search-overlay.active { display: flex; opacity: 1; align-items: flex-start; justify-content: center; padding-top: 80px; }
+    .search-box { background: #fff; border-radius: 20px; padding: 30px; width: 90%; max-width: 620px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: searchSlide 0.3s ease; position: relative; }
+    @keyframes searchSlide { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .search-box h5 { color: var(--hijau-tua); font-family: Poppins,sans-serif; margin-bottom: 16px; font-size: 1rem; }
+    .search-input-wrap { display: flex; gap: 10px; }
+    .search-input-wrap input { flex: 1; border: 2px solid #c8e6c9; border-radius: 12px; padding: 12px 18px; font-size: 1rem; font-family: Nunito,sans-serif; outline: none; transition: border-color 0.3s; }
+    .search-input-wrap input:focus { border-color: var(--hijau-utama); box-shadow: 0 0 0 3px rgba(46,125,50,0.12); }
+    .search-input-wrap button { background: linear-gradient(135deg,#2e7d32,#43a047); color: #fff; border: none; border-radius: 12px; padding: 12px 22px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+    .search-input-wrap button:hover { transform: scale(1.05); }
+    .search-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #888; transition: color 0.2s; }
+    .search-close:hover { color: var(--hijau-tua); }
+    .search-results { margin-top: 16px; max-height: 260px; overflow-y: auto; }
+    .search-result-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+    .search-result-item:hover { background: var(--hijau-pastel); }
+    .search-result-item .sri { width: 36px; height: 36px; background: linear-gradient(135deg,#2e7d32,#43a047); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; flex-shrink: 0; }
+    .search-result-item .srt { font-weight: 700; color: var(--hijau-tua); font-size: 0.9rem; margin: 0; font-family: Poppins,sans-serif; }
+    .search-result-item .srd { color: #888; font-size: 0.8rem; margin: 0; }
+    .search-no-result { text-align: center; color: #aaa; padding: 20px; font-size: 0.9rem; }
+    .search-tag { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .search-tag span { background: var(--hijau-pastel); color: var(--hijau-utama); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+    .search-tag span:hover { background: var(--hijau-utama); color: #fff; }
+    body.dark-mode .search-box { background: #161b22; }
+    body.dark-mode .search-box h5 { color: #81c784; }
+    body.dark-mode .search-input-wrap input { background: #1a1a2a; border-color: #30363d; color: #e6edf3; }
+    body.dark-mode .search-result-item .srt { color: #81c784; }
+    body.dark-mode .search-result-item:hover { background: #1e2d1e; }
+    body.dark-mode .search-tag span { background: #1e2d1e; }
+
+
+    /* ===== LOGO ANIMATION ===== */
+    .navbar-brand svg { transition: transform 0.4s ease; }
+    .navbar-brand:hover svg { transform: rotate(15deg) scale(1.15); }
+    @keyframes logoSpin { 0%{transform:rotate(0deg) scale(1);} 25%{transform:rotate(8deg) scale(1.08);} 50%{transform:rotate(-5deg) scale(1.05);} 75%{transform:rotate(4deg) scale(1.08);} 100%{transform:rotate(0deg) scale(1);} }
+    @keyframes padiBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-3px);} }
+    @keyframes logoGlow { 0%,100%{filter:drop-shadow(0 0 4px rgba(46,125,50,0.4));} 50%{filter:drop-shadow(0 0 12px rgba(46,125,50,0.7)) drop-shadow(0 0 6px rgba(249,168,37,0.4));} }
+    .navbar-brand svg { animation: logoGlow 3s ease-in-out infinite; }
+    .navbar-brand:hover svg { animation: logoSpin 0.6s ease forwards, logoGlow 3s ease-in-out infinite; }
+    /* Loading screen logo pulse lebih keren */
+    .loading-logo svg { animation: logoGlow 1.5s ease-in-out infinite, loadingPulse 1.5s infinite !important; }
+
+  
+    /* ===== PARALLAX EFFECT ===== */
+    .parallax-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .parallax-bg {
+      position: absolute;
+      inset: -30%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      will-change: transform;
+      z-index: 0;
+    }
+    .parallax-section > .container {
+      position: relative;
+      z-index: 1;
+    }
+    /* Parallax overlay gelap */
+    .parallax-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(27,94,32,0.82);
+      z-index: 0;
+    }
+    /* Section karir pakai parallax */
+    #karir {
+      position: relative;
+      overflow: hidden;
+    }
+    #karir .parallax-bg {
+      background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1400&q=80');
+      filter: blur(2px) brightness(0.4);
+    }
+    /* Section stats strip parallax */
+    .stats-strip {
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-strip .parallax-bg {
+      background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=80');
+      filter: blur(3px) brightness(0.25);
+    }
+    .stats-strip > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" onclick="tutupSearch(event)">
+    <div class="search-box" onclick="event.stopPropagation()">
+      <button class="search-close" onclick="tutupSearch()"><i class="bi bi-x-lg"></i></button>
+      <h5><i class="bi bi-search me-2"></i>Cari di Website Pupuk Indonesia</h5>
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Cari produk, berita, informasi..." oninput="liveSearch(this.value)" onkeydown="if(event.key==='Enter')doSearch()">
+        <button onclick="doSearch()"><i class="bi bi-search"></i></button>
+      </div>
+      <div class="search-tag">
+        <span onclick="quickSearch('Pupuk Urea')">Pupuk Urea</span>
+        <span onclick="quickSearch('NPK Phonska')">NPK Phonska</span>
+        <span onclick="quickSearch('Pupuk Organik')">Pupuk Organik</span>
+        <span onclick="quickSearch('Program Makmur')">Program Makmur</span>
+        <span onclick="quickSearch('Anak Perusahaan')">Anak Perusahaan</span>
+        <span onclick="quickSearch('Kontak')">Kontak</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <button id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="bi bi-moon-fill" id="darkIcon"></i></button>
+
+  <nav class="navbar navbar-expand-lg" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="42" height="42" style="flex-shrink:0;"> <defs> <linearGradient id="gHijau" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" style="stop-color:#1b5e20"/> <stop offset="50%" style="stop-color:#2e7d32"/> <stop offset="100%" style="stop-color:#43a047"/> </linearGradient> <linearGradient id="gKuning" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" style="stop-color:#f9a825"/> <stop offset="100%" style="stop-color:#ffcc02"/> </linearGradient> <linearGradient id="gPutih" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" style="stop-color:#ffffff"/> <stop offset="100%" style="stop-color:#f0f0f0"/> </linearGradient> <filter id="dropshadow"> <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/> </filter> <filter id="softglow"> <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(249,168,37,0.5)"/> </filter> </defs> <!-- ===== BACKGROUND LINGKARAN ===== --> <!-- Cincin luar dekoratif --> <circle cx="100" cy="100" r="96" fill="none" stroke="#c8e6c9" stroke-width="1" stroke-dasharray="3 5" opacity="0.6"/> <circle cx="100" cy="100" r="90" fill="none" stroke="#43a047" stroke-width="2.5" opacity="0.25"/> <!-- Background utama --> <circle cx="100" cy="100" r="84" fill="url(#gHijau)" filter="url(#dropshadow)"/> <!-- Inner circle subtle --> <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/> <!-- ===================================== --> <!-- ===== PADI KIRI (7 butir) ===== --> <!-- ===================================== --> <!-- Batang padi kiri --> <path d="M73 148 Q67 120 62 88" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/> <!-- Butir padi kiri 1 (paling bawah) --> <g transform="rotate(-42, 70, 142)"> <ellipse cx="70" cy="142" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="69" cy="141" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 2 --> <g transform="rotate(-38, 68, 132)"> <ellipse cx="68" cy="132" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="67" cy="131" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 3 --> <g transform="rotate(-33, 66, 121)"> <ellipse cx="66" cy="121" rx="5.8" ry="3.3" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="65" cy="120" rx="2.3" ry="1.1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 4 --> <g transform="rotate(-28, 65, 111)"> <ellipse cx="65" cy="111" rx="5.5" ry="3.2" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="64" cy="110" rx="2.2" ry="1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 5 --> <g transform="rotate(-24, 64, 101)"> <ellipse cx="64" cy="101" rx="5.3" ry="3" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="63" cy="100" rx="2" ry="1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 6 --> <g transform="rotate(-20, 63, 92)"> <ellipse cx="63" cy="92" rx="5" ry="2.8" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="62" cy="91" rx="2" ry="0.9" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kiri 7 (paling atas) --> <g transform="rotate(-16, 62, 84)"> <ellipse cx="62" cy="84" rx="4.5" ry="2.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="61.5" cy="83" rx="1.8" ry="0.8" fill="rgba(255,255,255,0.4)"/> </g> <!-- Ujung batang padi kiri --> <line x1="62" y1="84" x2="60" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/> <!-- ===================================== --> <!-- ===== PADI KANAN (7 butir) ===== --> <!-- ===================================== --> <!-- Batang padi kanan --> <path d="M127 148 Q133 120 138 88" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/> <!-- Butir padi kanan 1 --> <g transform="rotate(42, 130, 142)"> <ellipse cx="130" cy="142" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="129" cy="141" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 2 --> <g transform="rotate(38, 132, 132)"> <ellipse cx="132" cy="132" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="131" cy="131" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 3 --> <g transform="rotate(33, 134, 121)"> <ellipse cx="134" cy="121" rx="5.8" ry="3.3" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="133" cy="120" rx="2.3" ry="1.1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 4 --> <g transform="rotate(28, 135, 111)"> <ellipse cx="135" cy="111" rx="5.5" ry="3.2" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="134" cy="110" rx="2.2" ry="1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 5 --> <g transform="rotate(24, 136, 101)"> <ellipse cx="136" cy="101" rx="5.3" ry="3" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="135" cy="100" rx="2" ry="1" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 6 --> <g transform="rotate(20, 137, 92)"> <ellipse cx="137" cy="92" rx="5" ry="2.8" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="136" cy="91" rx="2" ry="0.9" fill="rgba(255,255,255,0.4)"/> </g> <!-- Butir padi kanan 7 --> <g transform="rotate(16, 138, 84)"> <ellipse cx="138" cy="84" rx="4.5" ry="2.5" fill="url(#gKuning)" filter="url(#softglow)"/> <ellipse cx="137" cy="83" rx="1.8" ry="0.8" fill="rgba(255,255,255,0.4)"/> </g> <!-- Ujung batang padi kanan --> <line x1="138" y1="84" x2="140" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/> <!-- ===================================== --> <!-- ===== KAPAS KIRI (3 bunga) ===== --> <!-- ===================================== --> <!-- Tangkai kapas kiri --> <path d="M73 148 Q70 158 72 165" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/> <path d="M72 165 Q68 168 66 172" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <path d="M72 165 Q72 170 71 174" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <path d="M72 165 Q76 169 77 173" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <!-- Bunga kapas kiri 1 --> <circle cx="65" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="64.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="65" cy="174" r="1.5" fill="#e8f5e9"/> <!-- Bunga kapas kiri 2 --> <circle cx="71" cy="176" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="70.5" cy="175.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="71" cy="176" r="1.5" fill="#e8f5e9"/> <!-- Bunga kapas kiri 3 --> <circle cx="78" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="77.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="78" cy="174" r="1.5" fill="#e8f5e9"/> <!-- Kelopak kapas kiri (hijau kecil) --> <path d="M61 172 Q65 168 69 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <path d="M67 174 Q71 169 75 173" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <path d="M74 172 Q78 168 82 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <!-- ===================================== --> <!-- ===== KAPAS KANAN (3 bunga) ===== --> <!-- ===================================== --> <!-- Tangkai kapas kanan --> <path d="M127 148 Q130 158 128 165" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/> <path d="M128 165 Q132 168 134 172" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <path d="M128 165 Q128 170 129 174" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <path d="M128 165 Q124 169 123 173" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/> <!-- Bunga kapas kanan 1 --> <circle cx="122" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="121.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="122" cy="174" r="1.5" fill="#e8f5e9"/> <!-- Bunga kapas kanan 2 --> <circle cx="129" cy="176" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="128.5" cy="175.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="129" cy="176" r="1.5" fill="#e8f5e9"/> <!-- Bunga kapas kanan 3 --> <circle cx="135" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/> <circle cx="134.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/> <circle cx="135" cy="174" r="1.5" fill="#e8f5e9"/> <!-- Kelopak kapas kanan --> <path d="M118 172 Q122 168 126 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <path d="M125 174 Q129 169 133 173" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <path d="M131 172 Q135 168 139 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/> <!-- ===================================== --> <!-- ===== TENGAH: TEKS PI ===== --> <!-- ===================================== --> <!-- Lingkaran tengah semi-transparan --> <circle cx="100" cy="95" r="38" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/> <!-- Teks PI shadow --> <text x="100" y="109" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="900" fill="rgba(0,0,0,0.25)" dy="2" letter-spacing="3">PI</text> <!-- Teks PI utama --> <text x="100" y="109" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="900" fill="#ffffff" letter-spacing="3">PI</text> <!-- Garis bawah teks kuning --> <line x1="76" y1="118" x2="124" y2="118" stroke="url(#gKuning)" stroke-width="2.5" stroke-linecap="round" filter="url(#softglow)"/> <!-- Teks kecil "PERSERO" --> <text x="100" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="2.5">PERSERO</text> <!-- ===================================== --> <!-- ===== AKSEN DEKORATIF ===== --> <!-- ===================================== --> <!-- Bintang kecil kiri atas --> <polygon points="78,62 79.5,58 81,62 77.5,64.5 82.5,64.5" fill="url(#gKuning)" opacity="0.85" filter="url(#softglow)"/> <!-- Bintang kecil kanan atas --> <polygon points="119,62 120.5,58 122,62 118.5,64.5 123.5,64.5" fill="url(#gKuning)" opacity="0.85" filter="url(#softglow)"/> <!-- Titik emas atas tengah --> <circle cx="100" cy="52" r="3" fill="url(#gKuning)" opacity="0.9" filter="url(#softglow)"/> <!-- Aksen titik cincin luar --> <circle cx="100" cy="16" r="3" fill="url(#gKuning)" opacity="0.8"/> <circle cx="184" cy="100" r="3" fill="url(#gKuning)" opacity="0.8"/> <circle cx="16" cy="100" r="3" fill="url(#gKuning)" opacity="0.8"/> </svg>
+        Pupuk <span>&nbsp;Indonesia</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <i class="bi bi-list" style="color:#2e7d32;font-size:1.6rem;"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">Produk & Layanan</a></li>
+          <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        </ul>
+        <div class="navbar-search ms-2">
+          <button class="search-toggle" onclick="bukaSearch()" title="Cari (Ctrl+K)">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+        <a href="kontak.html" class="nav-link btn-navbar ms-2">Hubungi Kami</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container" style="position:relative;z-index:1;">
+      <nav aria-label="breadcrumb" class="mb-3"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item active">Galeri</li></ol></nav>
+      <h1 data-aos="fade-up">Galeri & Dokumentasi</h1>
+      <p class="mb-0" style="max-width:550px;" data-aos="fade-up" data-aos-delay="100">Dokumentasi aktivitas, fasilitas pabrik, produk, dan program CSR PT Pupuk Indonesia (Persero).</p>
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP ALERT GALERI -->
+  <div class="container" style="padding-top:24px;">
+    <div class="alert alert-primary alert-dismissible fade show d-flex align-items-center gap-2" role="alert" data-aos="fade-up">
+      <i class="bi bi-images fs-5"></i>
+      <div><strong>Galeri Dokumentasi</strong> — Klik pada foto untuk melihat tampilan penuh. Filter foto berdasarkan kategori menggunakan tombol di bawah.</div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+
+  <!-- STATISTIK -->
+  <div id="stat-wrap">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="0"><div class="stat-galeri"><span class="angka"><span class="counter" data-target="14">0</span>+</span><span class="label">Anak Perusahaan</span></div></div>
+        <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="80"><div class="stat-galeri"><span class="angka"><span class="counter" data-target="5">0</span></span><span class="label">Lokasi Pabrik</span></div></div>
+        <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="160"><div class="stat-galeri"><span class="angka"><span class="counter" data-target="32">0</span>+</span><span class="label">Negara Ekspor</span></div></div>
+        <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="240"><div class="stat-galeri"><span class="angka">12 Jt</span><span class="label">Ton/Tahun</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERI UTAMA -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <span class="tag">Dokumentasi</span>
+        <h2>Galeri Foto</h2>
+        <p>Dokumentasi visual aktivitas, fasilitas, dan produk PT Pupuk Indonesia.</p>
+        <div class="title-line"></div>
+      </div>
+      <div class="filter-tabs" data-aos="fade-up">
+        <button class="filter-btn active" onclick="filterGaleri('semua', this)">Semua</button>
+        <button class="filter-btn" onclick="filterGaleri('aktivitas', this)">Aktivitas</button>
+        <button class="filter-btn" onclick="filterGaleri('pabrik', this)">Pabrik</button>
+        <button class="filter-btn" onclick="filterGaleri('produk', this)">Produk</button>
+        <button class="filter-btn" onclick="filterGaleri('pertanian', this)">Pertanian</button>
+        <button class="filter-btn" onclick="filterGaleri('csr', this)">CSR</button>
+      </div>
+      <div class="row g-3" id="galeriGrid">
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="aktivitas" data-aos="fade-up" data-aos-delay="0">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80','Rapat Strategis Direksi PT Pupuk Indonesia')">
+            <span class="galeri-badge">Aktivitas</span>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" alt="Rapat Direksi">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Rapat Strategis Direksi</h6><p>Perumusan kebijakan pengembangan perusahaan</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="pabrik" data-aos="fade-up" data-aos-delay="80">
+          <div class="galeri-item tall" onclick="bukaLightbox('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1200&q=80','Fasilitas Pabrik PT Pupuk Indonesia')">
+            <span class="galeri-badge">Pabrik</span>
+            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=700&q=80" alt="Fasilitas Pabrik">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Fasilitas Produksi Modern</h6><p>Pabrik berteknologi tinggi standar internasional</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="pertanian" data-aos="fade-up" data-aos-delay="160">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&q=80','Program Pendampingan Petani')">
+            <span class="galeri-badge">Pertanian</span>
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&q=80" alt="Pertanian">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Program Pendampingan Petani</h6><p>Agronomis kami hadir langsung di lapangan</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="produk" data-aos="fade-up" data-aos-delay="0">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80','Produk Unggulan Pupuk Indonesia')">
+            <span class="galeri-badge">Produk</span>
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Produk Pupuk">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Produk Pupuk Unggulan</h6><p>Kualitas terjamin untuk hasil panen terbaik</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="csr" data-aos="fade-up" data-aos-delay="80">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80','Program CSR Pupuk Indonesia')">
+            <span class="galeri-badge">CSR</span>
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=700&q=80" alt="CSR">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Program CSR Makmur</h6><p>Pemberdayaan masyarakat petani di seluruh Indonesia</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="pabrik" data-aos="fade-up" data-aos-delay="160">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80','Operasional Pabrik 24 Jam')">
+            <span class="galeri-badge">Pabrik</span>
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=80" alt="Operasional Pabrik">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Operasional 24 Jam</h6><p>Produksi berjalan non-stop untuk memenuhi kebutuhan nasional</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="aktivitas" data-aos="fade-up" data-aos-delay="0">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80','Pelatihan Petani Milenial')">
+            <span class="galeri-badge">Aktivitas</span>
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" alt="Pelatihan">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Pelatihan Petani Milenial</h6><p>Program pengembangan SDM pertanian masa depan</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="pertanian" data-aos="fade-up" data-aos-delay="80">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&q=80','Panen Raya Program Makmur')">
+            <span class="galeri-badge">Pertanian</span>
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80" alt="Panen Raya">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Panen Raya Program Makmur</h6><p>Produktivitas meningkat hingga 40% bersama Pupuk Indonesia</p></div></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 galeri-col" data-cat="csr" data-aos="fade-up" data-aos-delay="160">
+          <div class="galeri-item" onclick="bukaLightbox('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1200&q=80','Penghijauan dan Reboisasi')">
+            <span class="galeri-badge">CSR</span>
+            <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=700&q=80" alt="Penghijauan">
+            <div class="galeri-overlay-icon"><i class="bi bi-zoom-in"></i></div>
+            <div class="galeri-overlay"><div class="galeri-overlay-content"><h6>Program Penghijauan</h6><p>Reboisasi dan pelestarian lingkungan di sekitar pabrik</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SECTION -->
+  <section id="video">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <span class="tag">Video</span>
+        <h2>Video Perusahaan</h2>
+        <p>Saksikan perjalanan dan inovasi PT Pupuk Indonesia dalam mendukung pertanian nasional.</p>
+        <div class="title-line"></div>
+      </div>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8" data-aos="fade-right">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/DJFejp3oEv4?rel=0&modestbranding=1" title="PT Pupuk Indonesia" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-left">
+          <span class="tag" style="margin-bottom:14px;display:inline-block;">Video Profil</span>
+          <h3 style="color:var(--hijau-tua);margin-bottom:16px;">Mengenal Lebih Dekat PT Pupuk Indonesia</h3>
+          <p style="color:var(--teks-abu);line-height:1.8;margin-bottom:20px;">Saksikan bagaimana PT Pupuk Indonesia terus berinovasi dalam menyediakan pupuk berkualitas untuk jutaan petani Indonesia demi terwujudnya ketahanan pangan nasional.</p>
+          <a href="https://www.youtube.com/@PTPupukIndonesiaOfficial" target="_blank" target="_blank" class="btn" style="background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff;font-weight:700;border-radius:25px;padding:12px 28px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 25px rgba(46,125,50,0.35)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+            <i class="bi bi-youtube me-2"></i> Tonton di YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSR PROGRAM -->
+  <section id="csr">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <span class="tag">Tanggung Jawab Sosial</span>
+        <h2>Program CSR</h2>
+        <p>Komitmen PT Pupuk Indonesia dalam berkontribusi kepada masyarakat dan lingkungan.</p>
+        <div class="title-line"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="csr-card"><span class="csr-icon">🌾</span><h5>Program Makmur</h5><p>Program pendampingan petani terpadu yang melibatkan 600+ ribu petani untuk meningkatkan produktivitas dan kesejahteraan.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="csr-card"><span class="csr-icon">🎓</span><h5>Beasiswa Pendidikan</h5><p>Program beasiswa untuk putra-putri petani dan masyarakat sekitar wilayah operasi, mewujudkan generasi penerus bangsa.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="csr-card"><span class="csr-icon">🌳</span><h5>Penghijauan</h5><p>Program penanaman pohon dan reboisasi di sekitar wilayah pabrik dan daerah kritis untuk pelestarian lingkungan hidup.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="csr-card"><span class="csr-icon">🏥</span><h5>Kesehatan Masyarakat</h5><p>Klinik kesehatan gratis, posyandu, dan penyuluhan gizi untuk mendukung kesehatan warga di sekitar area operasi perusahaan.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="csr-card"><span class="csr-icon">💡</span><h5>Klinik Pertanian</h5><p>Pusat konsultasi pertanian gratis yang menyediakan analisis tanah, rekomendasi pemupukan, dan solusi masalah pertanian.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="csr-card"><span class="csr-icon">🤝</span><h5>UMKM Pertanian</h5><p>Program pemberdayaan UMKM di sektor pertanian melalui pelatihan, pendampingan, dan akses permodalan usaha.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button class="btn-close-lb" onclick="bootstrap.Modal.getInstance(document.getElementById('lightboxModal')).hide()"><i class="bi bi-x"></i></button>
+          <img id="lbImg" src="" alt="Galeri">
+          <p class="lb-caption" id="lbCaption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-12 col-md-4">
+          <div class="footer-logo mb-3">Pupuk <span>Indonesia</span></div>
+          <p style="line-height:1.8;margin-bottom:16px;">Holding BUMN pupuk nasional yang berkomitmen menyediakan pupuk berkualitas untuk ketahanan pangan Indonesia sejak 1959.</p>
+          <div class="mb-3">
+            <a href="https://www.facebook.com/Pupuk.Indonesia/" target="_blank" class="sosial-btn"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/pt.pupukindonesia/" target="_blank" class="sosial-btn"><i class="bi bi-instagram"></i></a>
+            <a href="https://x.com/pupuk_indonesia" target="_blank" class="sosial-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.youtube.com/@PTPupukIndonesiaOfficial" target="_blank" class="sosial-btn"><i class="bi bi-youtube"></i></a>
+            <a href="https://www.tiktok.com/@pupuk.indonesia" target="_blank" class="sosial-btn"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Navigasi</h5>
+          <a href="index.html">Beranda</a>
+          <a href="profil.html">Profil</a>
+          <a href="produk.html">Produk & Layanan</a>
+          <a href="galeri.html">Galeri</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Produk</h5>
+          <a href="produk.html">Pupuk Urea</a>
+          <a href="produk.html">NPK Phonska</a>
+          <a href="produk.html">SP-36</a>
+          <a href="produk.html">Pupuk ZA</a>
+          <a href="produk.html">Pupuk Organik</a>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5>Kontak Kami</h5>
+          <p><a href="https://maps.google.com/?q=PT+Pupuk+Indonesia+Persero+Jakarta" target="_blank" style="color:rgba(255,255,255,0.7);text-decoration:none;"><i class="bi bi-geo-alt-fill me-2" style="color:#81c784;"></i>Gedung Pusri, Jl. Taman Anggrek, Jakarta 11480</a></p>
+          <p><a href="tel:+6285388959909" style="color:rgba(255,255,255,0.7);text-decoration:none;"><i class="bi bi-telephone-fill me-2" style="color:#81c784;"></i>(+62) 853-8895-9909</a></p>
+          <p><a href="mailto:info@pupuk-indonesia.com" style="color:rgba(255,255,255,0.7);text-decoration:none;"><i class="bi bi-envelope-fill me-2" style="color:#81c784;"></i>info@pupuk-indonesia.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2025 PT Pupuk Indonesia (Persero). Semua Hak Dilindungi. | Dibuat oleh <strong style="color:rgba(255,255,255,0.7);">Faizal Adhi Wirawan — NIM: 24.53.031815</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="anim-global.js"></script>
+
+  // ===== PARALLAX EFFECT =====
+  function initParallax() {
+    var parallaxBgs = document.querySelectorAll('.parallax-bg');
+    if (!parallaxBgs.length) return;
+
+    window.addEventListener('scroll', function() {
+      var scrollY = window.scrollY;
+      parallaxBgs.forEach(function(bg) {
+        var parent = bg.parentElement;
+        var rect = parent.getBoundingClientRect();
+        var windowH = window.innerHeight;
+
+        // Hanya animate kalau section terlihat di layar
+        if (rect.bottom > 0 && rect.top < windowH) {
+          var progress = (windowH - rect.top) / (windowH + rect.height);
+          var move = (progress - 0.5) * 80; // bergerak 80px
+          bg.style.transform = 'translateY(' + move + 'px)';
+        }
+      });
+    }, { passive: true });
+  }
+
+  // Jalankan parallax setelah halaman siap
+  document.addEventListener('DOMContentLoaded', function() {
+    initParallax();
+  });
+
+</body>
+</html>

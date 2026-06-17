@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="gHijau" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1b5e20"/>
+      <stop offset="50%" style="stop-color:#2e7d32"/>
+      <stop offset="100%" style="stop-color:#43a047"/>
+    </linearGradient>
+    <linearGradient id="gKuning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f9a825"/>
+      <stop offset="100%" style="stop-color:#ffcc02"/>
+    </linearGradient>
+    <linearGradient id="gPutih" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#f0f0f0"/>
+    </linearGradient>
+    <filter id="dropshadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+    <filter id="softglow">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(249,168,37,0.5)"/>
+    </filter>
+  </defs>
+
+  <!-- ===== BACKGROUND LINGKARAN ===== -->
+  <!-- Cincin luar dekoratif -->
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#c8e6c9" stroke-width="1" stroke-dasharray="3 5" opacity="0.6"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#43a047" stroke-width="2.5" opacity="0.25"/>
+  <!-- Background utama -->
+  <circle cx="100" cy="100" r="84" fill="url(#gHijau)" filter="url(#dropshadow)"/>
+  <!-- Inner circle subtle -->
+  <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- ===================================== -->
+  <!-- ===== PADI KIRI (7 butir) ===== -->
+  <!-- ===================================== -->
+  <!-- Batang padi kiri -->
+  <path d="M73 148 Q67 120 62 88" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Butir padi kiri 1 (paling bawah) -->
+  <g transform="rotate(-42, 70, 142)">
+    <ellipse cx="70" cy="142" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="69" cy="141" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 2 -->
+  <g transform="rotate(-38, 68, 132)">
+    <ellipse cx="68" cy="132" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="67" cy="131" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 3 -->
+  <g transform="rotate(-33, 66, 121)">
+    <ellipse cx="66" cy="121" rx="5.8" ry="3.3" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="65" cy="120" rx="2.3" ry="1.1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 4 -->
+  <g transform="rotate(-28, 65, 111)">
+    <ellipse cx="65" cy="111" rx="5.5" ry="3.2" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="64" cy="110" rx="2.2" ry="1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 5 -->
+  <g transform="rotate(-24, 64, 101)">
+    <ellipse cx="64" cy="101" rx="5.3" ry="3" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="63" cy="100" rx="2" ry="1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 6 -->
+  <g transform="rotate(-20, 63, 92)">
+    <ellipse cx="63" cy="92" rx="5" ry="2.8" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="62" cy="91" rx="2" ry="0.9" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kiri 7 (paling atas) -->
+  <g transform="rotate(-16, 62, 84)">
+    <ellipse cx="62" cy="84" rx="4.5" ry="2.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="61.5" cy="83" rx="1.8" ry="0.8" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Ujung batang padi kiri -->
+  <line x1="62" y1="84" x2="60" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- ===================================== -->
+  <!-- ===== PADI KANAN (7 butir) ===== -->
+  <!-- ===================================== -->
+  <!-- Batang padi kanan -->
+  <path d="M127 148 Q133 120 138 88" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Butir padi kanan 1 -->
+  <g transform="rotate(42, 130, 142)">
+    <ellipse cx="130" cy="142" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="129" cy="141" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 2 -->
+  <g transform="rotate(38, 132, 132)">
+    <ellipse cx="132" cy="132" rx="6" ry="3.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="131" cy="131" rx="2.5" ry="1.2" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 3 -->
+  <g transform="rotate(33, 134, 121)">
+    <ellipse cx="134" cy="121" rx="5.8" ry="3.3" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="133" cy="120" rx="2.3" ry="1.1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 4 -->
+  <g transform="rotate(28, 135, 111)">
+    <ellipse cx="135" cy="111" rx="5.5" ry="3.2" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="134" cy="110" rx="2.2" ry="1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 5 -->
+  <g transform="rotate(24, 136, 101)">
+    <ellipse cx="136" cy="101" rx="5.3" ry="3" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="135" cy="100" rx="2" ry="1" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 6 -->
+  <g transform="rotate(20, 137, 92)">
+    <ellipse cx="137" cy="92" rx="5" ry="2.8" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="136" cy="91" rx="2" ry="0.9" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Butir padi kanan 7 -->
+  <g transform="rotate(16, 138, 84)">
+    <ellipse cx="138" cy="84" rx="4.5" ry="2.5" fill="url(#gKuning)" filter="url(#softglow)"/>
+    <ellipse cx="137" cy="83" rx="1.8" ry="0.8" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  <!-- Ujung batang padi kanan -->
+  <line x1="138" y1="84" x2="140" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- ===================================== -->
+  <!-- ===== KAPAS KIRI (3 bunga) ===== -->
+  <!-- ===================================== -->
+  <!-- Tangkai kapas kiri -->
+  <path d="M73 148 Q70 158 72 165" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M72 165 Q68 168 66 172" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M72 165 Q72 170 71 174" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M72 165 Q76 169 77 173" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Bunga kapas kiri 1 -->
+  <circle cx="65" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="64.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="65" cy="174" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Bunga kapas kiri 2 -->
+  <circle cx="71" cy="176" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="70.5" cy="175.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="71" cy="176" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Bunga kapas kiri 3 -->
+  <circle cx="78" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="77.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="78" cy="174" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Kelopak kapas kiri (hijau kecil) -->
+  <path d="M61 172 Q65 168 69 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M67 174 Q71 169 75 173" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M74 172 Q78 168 82 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- ===================================== -->
+  <!-- ===== KAPAS KANAN (3 bunga) ===== -->
+  <!-- ===================================== -->
+  <!-- Tangkai kapas kanan -->
+  <path d="M127 148 Q130 158 128 165" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M128 165 Q132 168 134 172" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M128 165 Q128 170 129 174" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M128 165 Q124 169 123 173" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Bunga kapas kanan 1 -->
+  <circle cx="122" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="121.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="122" cy="174" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Bunga kapas kanan 2 -->
+  <circle cx="129" cy="176" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="128.5" cy="175.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="129" cy="176" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Bunga kapas kanan 3 -->
+  <circle cx="135" cy="174" r="5.5" fill="url(#gPutih)" filter="url(#dropshadow)"/>
+  <circle cx="134.5" cy="173.5" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="135" cy="174" r="1.5" fill="#e8f5e9"/>
+
+  <!-- Kelopak kapas kanan -->
+  <path d="M118 172 Q122 168 126 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M125 174 Q129 169 133 173" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M131 172 Q135 168 139 172" fill="none" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- ===================================== -->
+  <!-- ===== TENGAH: TEKS PI ===== -->
+  <!-- ===================================== -->
+  <!-- Lingkaran tengah semi-transparan -->
+  <circle cx="100" cy="95" r="38" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+  <!-- Teks PI shadow -->
+  <text x="100" y="109" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="40" font-weight="900"
+        fill="rgba(0,0,0,0.25)" dy="2" letter-spacing="3">PI</text>
+  <!-- Teks PI utama -->
+  <text x="100" y="109" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="40" font-weight="900"
+        fill="#ffffff" letter-spacing="3">PI</text>
+
+  <!-- Garis bawah teks kuning -->
+  <line x1="76" y1="118" x2="124" y2="118"
+        stroke="url(#gKuning)" stroke-width="2.5"
+        stroke-linecap="round" filter="url(#softglow)"/>
+
+  <!-- Teks kecil "PERSERO" -->
+  <text x="100" y="130" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="8" font-weight="700"
+        fill="rgba(255,255,255,0.75)" letter-spacing="2.5">PERSERO</text>
+
+  <!-- ===================================== -->
+  <!-- ===== AKSEN DEKORATIF ===== -->
+  <!-- ===================================== -->
+  <!-- Bintang kecil kiri atas -->
+  <polygon points="78,62 79.5,58 81,62 77.5,64.5 82.5,64.5"
+           fill="url(#gKuning)" opacity="0.85" filter="url(#softglow)"/>
+  <!-- Bintang kecil kanan atas -->
+  <polygon points="119,62 120.5,58 122,62 118.5,64.5 123.5,64.5"
+           fill="url(#gKuning)" opacity="0.85" filter="url(#softglow)"/>
+  <!-- Titik emas atas tengah -->
+  <circle cx="100" cy="52" r="3" fill="url(#gKuning)" opacity="0.9" filter="url(#softglow)"/>
+
+  <!-- Aksen titik cincin luar -->
+  <circle cx="100" cy="16" r="3" fill="url(#gKuning)" opacity="0.8"/>
+  <circle cx="184" cy="100" r="3" fill="url(#gKuning)" opacity="0.8"/>
+  <circle cx="16" cy="100" r="3" fill="url(#gKuning)" opacity="0.8"/>
+
+</svg>
